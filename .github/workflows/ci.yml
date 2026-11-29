@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm audit --audit-level=low
+      - name: Secret regex scan
+        run: |
+          if grep -rnE '(AIza[0-9A-Za-z_-]{25,}|sk-[0-9A-Za-z]{20,}|BEGIN (RSA|EC|PRIVATE) KEY)' src tests evals index.html wrangler.jsonc; then
+            echo "Potential hardcoded secret detected" >&2
+            exit 1
+          fi
+      - run: npm run evals

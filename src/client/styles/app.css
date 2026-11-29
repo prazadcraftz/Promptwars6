@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --muted: #334155;
+  --border: #64748b;
+  --accent: #1e40af;
+  --accent-ink: #ffffff;
+  --danger-bg: #fef2f2;
+  --danger-ink: #991b1b;
+  --ok-bg: #f0fdf4;
+  --ok-ink: #14532d;
+  --focus-ring: #1e40af;
+}
+
+[data-theme="dark"] {
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #64748b;
+  --accent: #60a5fa;
+  --accent-ink: #0f172a;
+  --danger-bg: #450a0a;
+  --danger-ink: #fecaca;
+  --ok-bg: #052e16;
+  --ok-ink: #bbf7d0;
+  --focus-ring: #93c5fd;
+}
+
+[data-contrast="high"][data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #000000;
+  --muted: #000000;
+  --border: #000000;
+  --accent: #000080;
+  --accent-ink: #ffffff;
+  --focus-ring: #000000;
+}
+
+[data-contrast="high"][data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-alt: #111111;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --border: #ffffff;
+  --accent: #ffff00;
+  --accent-ink: #000000;
+  --focus-ring: #ffff00;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+.vl-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.vl-tile {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.vl-kpi {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.vl-muted {
+  color: var(--muted);
+}
+
+.vl-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.vl-btn-ghost {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.vl-badge-trap {
+  background-color: var(--danger-bg);
+  color: var(--danger-ink);
+  border: 1px solid var(--danger-ink);
+}
+
+.vl-badge-ok {
+  background-color: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-ink);
+}
+
+.vl-pulse {
+  transition: opacity 220ms ease-in-out, transform 220ms ease-in-out;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] .vl-pulse {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .vl-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
