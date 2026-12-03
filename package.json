@@ -24,7 +24,7 @@
     "@cloudflare/vitest-plugin": "^1.10.1",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-istanbul": "^5.1.2",
     "axe-core": "^4.14.1",
     "eslint": "^10.16.0",
