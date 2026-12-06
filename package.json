@@ -16,7 +16,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@google/genai": "^3.6.1",
+    "@google/genai": "^3.7.0",
     "hono": "^4.13.23",
     "zod": "^4.6.7"
   },
